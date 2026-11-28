@@ -10,6 +10,7 @@ import gg.codie.mineonline.gui.components.GuiButton;
 import gg.codie.mineonline.gui.components.GuiSlider;
 import gg.codie.mineonline.gui.components.GuiSmallButton;
 import gg.codie.mineonline.gui.rendering.Font;
+import gg.codie.mineonline.patches.lwjgl.Supersampling;
 
 public class GuiOptions extends AbstractGuiScreen
 {
@@ -176,6 +177,29 @@ public class GuiOptions extends AbstractGuiScreen
             }
         });
         controlList.add(discordRichPresenceButton);
+
+        supersamplingButton = new GuiSmallButton(0, getWidth() / 2 - 155, getSupersamplingButtonY(), getSupersamplingLabel(), new GuiButton.GuiButtonListener() {
+            @Override
+            public void OnButtonPress() {
+                Settings.singleton.setSupersampling(!Settings.singleton.getSupersampling());
+                // In game, Supersampling.bind() applies this at the end of the current frame.
+                Supersampling.userEnabled = Settings.singleton.getSupersampling();
+                supersamplingButton.displayString = getSupersamplingLabel();
+            }
+        });
+        // In game, grey it out when the GPU or this version can't supersample.
+        if (LegacyGameManager.isInGame())
+            supersamplingButton.enabled = Supersampling.isSupported();
+        controlList.add(supersamplingButton);
+    }
+
+    private static String getSupersamplingLabel() {
+        return "Anti-aliasing: " + (Settings.singleton.getSupersampling() ? "ON" : "OFF");
+    }
+
+    // In-game, the row beside Rich Presence is free. In the menu, use the row below Logout.
+    private int getSupersamplingButtonY() {
+        return getHeight() / 6 + (LegacyGameManager.isInGame() ? 48 : 72);
     }
 
     private static String getDiscordRichPresenceLabel() {
@@ -203,6 +227,7 @@ public class GuiOptions extends AbstractGuiScreen
         }
 
         discordRichPresenceButton.resize(getWidth() / 2 + 5, getDiscordRichPresenceButtonY());
+        supersamplingButton.resize(getWidth() / 2 - 155, getSupersamplingButtonY());
     }
 
     @Override
@@ -218,4 +243,5 @@ public class GuiOptions extends AbstractGuiScreen
     private AbstractGuiScreen parent;
     private String screenName;
     private GuiSmallButton discordRichPresenceButton;
+    private GuiSmallButton supersamplingButton;
 }

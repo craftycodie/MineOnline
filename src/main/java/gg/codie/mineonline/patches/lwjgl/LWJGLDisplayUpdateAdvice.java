@@ -20,5 +20,12 @@ public class LWJGLDisplayUpdateAdvice {
 
         if (OSUtils.isM1System())
             M1Fix.drawM1Quad();
+
+        Supersampling.resolve();
+    }
+
+    @Advice.OnMethodExit
+    static void exit() {
+        Supersampling.bind();
     }
 }

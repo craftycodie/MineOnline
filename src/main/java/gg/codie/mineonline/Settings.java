@@ -23,6 +23,7 @@ public class Settings implements IMinecraftOptionsHandler {
     private static final String GAME_WIDTH = "gameWidth";
     private static final String GAME_HEIGHT = "gameHeight";
     private static final String CUSTOM_CAPES = "customCapes";
+    private static final String SUPERSAMPLING = "supersampling";
     private static final String KEY_CODE_ZOOM = "keyCodeZoom";
     private static final String SAMPLE_COUNT = "sampleCount";
     private static final String STENCIL_COUNT = "stencilCount";
@@ -151,6 +152,7 @@ public class Settings implements IMinecraftOptionsHandler {
         settings.put(GAME_WIDTH, 854);
         settings.put(GAME_HEIGHT, 480);
         settings.put(CUSTOM_CAPES, true);
+        settings.put(SUPERSAMPLING, true);
         settings.put(SAMPLE_COUNT, 0);
         settings.put(STENCIL_COUNT, 0);
         settings.put(COVERAGE_SAMPLE_COUNT, 0);
@@ -703,6 +705,14 @@ public class Settings implements IMinecraftOptionsHandler {
 
     public void setCustomCapes(boolean customCapes) {
         settings.put(CUSTOM_CAPES, customCapes);
+    }
+
+    public boolean getSupersampling() {
+        return settings.optBoolean(SUPERSAMPLING, true);
+    }
+
+    public void setSupersampling(boolean supersampling) {
+        settings.put(SUPERSAMPLING, supersampling);
     }
 
     public int getSampleCount() {

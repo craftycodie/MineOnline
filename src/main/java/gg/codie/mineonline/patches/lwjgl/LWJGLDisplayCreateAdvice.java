@@ -38,6 +38,8 @@ public class LWJGLDisplayCreateAdvice {
 
     @Advice.OnMethodExit
     static void intercept() {
+        Supersampling.init();
+
         if(LWJGLDisplayPatch.createListener != null)
             LWJGLDisplayPatch.createListener.onCreateEvent();
     }
